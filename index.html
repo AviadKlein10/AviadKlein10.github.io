@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אביעד קליין – מפתח אפליקציות</title>
+<meta name="claude:search" content="Personal portfolio site of a mobile app developer, in Hebrew, right to left. It shows six published iOS and Android apps with icons, screenshots and store links, the path from idea to the app stores, capabilities, and contact details. Looks like a bold cobalt landing page with a phone home screen illustration. Also known as a developer CV site or freelancer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal landing page that says "hire me", warm but sharp
+   IDEA a phone home screen: the work itself, six real app icons, is the proof
+   PICTURE a large phone showing the six apps, then a route from idea to the stores
+   COLOUR cobalt #1f3bff fields, white ground, ink #0d1020, coral #ff5b3a accent
+   TYPE Rubik 800 display + Heebo text, both with Hebrew glyphs
+   LAYOUT laptop: title and actions beside the phone in one cobalt band; phone: title, phone, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0c17);--ink:light-dark(#0d1020,#eef0fa);--soft:light-dark(#4a4f66,#a9aec6);--line:light-dark(#e3e6f0,#22263a);--tint:light-dark(#eef1ff,#141834);--card:light-dark(#ffffff,#10132a);--co:#1f3bff;--co2:light-dark(#1630d6,#0f1f99);--coral:#ff5b3a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Rubik,Heebo,Arial,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;color:var(--soft);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Heebo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn.pri{background:var(--coral);color:#fff}
+.btn.ghost{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+.btn svg{width:20px;height:20px;flex:none}
+nav{position:sticky;top:0;z-index:10;background:var(--co);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{font:800 20px Rubik,sans-serif;text-decoration:none;margin-inline-end:auto}
+.logo span{color:var(--coral)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:500;opacity:.9}
+nav .links a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--co);color:#fff;padding-top:clamp(24px,3vw,44px);padding-bottom:0;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+.htext{padding-bottom:clamp(36px,5vw,72px)}
+.who{display:flex;align-items:center;gap:clamp(18px,2.5vw,32px)}
+.me{width:clamp(124px,13vw,180px);height:clamp(124px,13vw,180px);flex:none;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 12px 28px rgba(13,16,32,.32)}
+.me.sm{width:92px;height:92px;border-width:4px}
+.sub{font:700 clamp(22px,2.6vw,34px)/1.2 Rubik,sans-serif;color:#ffd9cf;margin-top:20px}
+.price{background:var(--coral);color:#fff;border-radius:20px;padding:20px 22px;margin-bottom:22px}
+.price small{display:block;font-size:15px;opacity:.92}
+.price b{display:block;font:800 clamp(34px,4vw,48px)/1.1 Rubik,sans-serif;white-space:nowrap;margin:4px 0}
+.hero h1{font-size:clamp(38px,5.2vw,70px);font-weight:800}
+.pcol{justify-self:center;width:min(100%,400px);display:flex;flex-direction:column}
+.pcol .phone{width:100%;flex:1;display:flex;flex-direction:column}
+.pcol .screen{flex:1}
+.port{position:relative;z-index:2;align-self:center;margin:0 0 18px;display:flex;align-items:center;gap:12px;background:#fff;color:#0d1020;border-radius:999px;padding:7px;padding-inline-end:22px;box-shadow:0 14px 32px rgba(13,16,32,.3)}
+.port img{width:92px;height:92px;border-radius:50%;object-fit:cover;flex:none}
+.port b{display:block;font:800 18px Rubik,sans-serif}
+.port span{display:flex;align-items:center;gap:7px;font-size:14px;color:#4a4f66;white-space:nowrap}
+.live{width:10px;height:10px;border-radius:50%;background:#1fbf6b;box-shadow:0 0 0 4px rgba(31,191,107,.2);flex:none}
+.hero .who .me{display:none}
+.hero h1 em{font-style:normal;display:block;font-size:.55em;font-weight:700;margin-top:12px;color:#ffd9cf}
+.hero .lead{color:#dfe4ff;font-size:19px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stats{display:flex;flex-wrap:wrap;gap:16px 24px;margin-top:36px}
+.stat{flex:1 1 auto;text-align:center}
+.stat{border-top:2px solid rgba(255,255,255,.35);padding-top:10px}
+.stat b{display:block;font:800 clamp(30px,3.4vw,42px)/1 Rubik,sans-serif;white-space:nowrap}
+.stat b.os{display:flex;gap:12px;align-items:center;justify-content:center}
+.stat b.os svg{width:.95em;height:.95em;flex:none}
+.stat span{font-size:15px;color:#dfe4ff}
+.phone{justify-self:center;width:min(100%,360px);background:#0d1020;border-radius:46px 46px 0 0;padding:14px 14px 0;box-shadow:0 0 0 2px #2a2f4d inset}
+.screen{border-radius:34px 34px 0 0;background:linear-gradient(170deg,#ffb4a1 0%,#ff7a5c 38%,#5a3bff 100%);padding:16px 18px 30px;min-height:460px;position:relative}
+.sbar{display:flex;justify-content:space-between;font:600 13px Heebo,sans-serif;color:#fff;padding:0 6px 18px;direction:ltr}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}
+.ic{text-align:center;text-decoration:none;color:#fff;font-size:13px;line-height:1.25}
+.ic img{width:100%;aspect-ratio:1;border-radius:22%;box-shadow:0 6px 14px rgba(13,16,32,.28);margin-bottom:7px}
+.ic:hover img{transform:scale(1.05)}
+.widget{margin-top:26px;background:rgba(255,255,255,.92);color:#0d1020;border-radius:24px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.widget .dot{width:42px;height:42px;border-radius:12px;background:var(--co);display:grid;place-items:center}
+.widget .dot svg{width:22px;height:22px}
+.widget b{font:700 15px Rubik,sans-serif;display:block}
+.widget small{font-size:13px;color:#4a4f66}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin-bottom:36px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);background:var(--tint);border-radius:28px;padding:clamp(22px,3.5vw,44px);align-items:center}
+.feat .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.feat .shots img{border-radius:18px;box-shadow:0 10px 26px rgba(13,16,32,.18)}
+.apphead{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.apphead img{width:64px;height:64px;border-radius:16px;flex:none}
+.apphead small{display:block;color:var(--soft);font-size:15px}
+.feat h3{font-size:clamp(24px,2.6vw,32px)}
+.feat p{color:var(--soft)}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.ticks li{padding-inline-start:26px;position:relative;font-size:16px}
+.ticks li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:14px;height:8px;border:solid var(--co);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.store{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px}
+.store svg{width:18px;height:18px;flex:none}
+.store.wait{background:transparent;color:var(--soft);border:1px dashed var(--soft);font-weight:500}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px;margin-top:22px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.app .pic{height:230px;background:var(--tint);display:grid;place-items:center;overflow:hidden;padding:22px 22px 0}
+.app .pic img{border-radius:16px 16px 0 0;width:auto;height:100%;object-fit:cover;object-position:top;box-shadow:0 8px 22px rgba(13,16,32,.16)}
+.app .pic.wide{padding:22px}
+.app .pic.multi.land{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots img,.pic.multi img{cursor:zoom-in;transition:transform .15s}
+.shots img:hover,.pic.multi img:hover{transform:translateY(-3px)}
+.shots img:focus-visible,.pic.multi img:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,8,20,.95);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:14px max(16px,3vw)}
+.lb[hidden]{display:none}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lb-top b{font:700 18px Rubik,sans-serif}
+.lb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-track figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:4px}
+.lb-track img{max-width:100%;max-height:calc(100svh - 150px);width:auto;height:auto;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lb-bar{display:flex;align-items:center;justify-content:center;gap:22px}
+.lb-btn{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#0d1020;display:grid;place-items:center;cursor:pointer}
+.lb-btn:disabled{opacity:.3;cursor:default}
+.lb-btn svg{width:22px;height:22px}
+.lb-count{font-size:15px;min-width:4em;text-align:center;direction:ltr}
+
+.app .pic.multi{height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:20px;align-items:start}
+.app .pic.multi img{width:100%;height:auto;border-radius:12px;box-shadow:0 6px 16px rgba(13,16,32,.18)}
+.app .pic.wide img{border-radius:14px;width:100%;height:auto}
+.app .pic.icon img{width:130px;height:130px;border-radius:30px;margin-bottom:22px}
+.app .body{padding:22px;display:flex;flex-direction:column;flex:1}
+.app p{color:var(--soft);font-size:16px}
+.app .stores{margin-top:auto;padding-top:18px}
+.rate{font-size:14px;color:var(--soft);margin-top:10px}
+.rate b{color:var(--ink)}
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:10px}
+.route::before{content:"";position:absolute;top:27px;inset-inline:28px;height:4px;background:linear-gradient(to left,var(--co),var(--coral));border-radius:4px}
+.stop{position:relative}
+.stop .n{width:58px;height:58px;border-radius:50%;background:var(--bg);border:4px solid var(--co);display:grid;place-items:center;position:relative}
+.stop:last-child .n{border-color:var(--coral)}
+.stop .n svg{width:24px;height:24px;color:var(--co)}
+.stop:last-child .n svg{color:var(--coral)}
+.stop h3{font-size:18px;margin:16px 0 6px}
+.stop p{font-size:15px;color:var(--soft)}
+.token{position:absolute;top:21px;width:16px;height:16px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 5px color-mix(in srgb,var(--coral) 30%,transparent);inset-inline-start:28px;animation:ride 7s ease-in-out infinite}
+@keyframes ride{0%{inset-inline-start:28px}100%{inset-inline-start:calc(100% - 44px)}}
+@media (prefers-reduced-motion:reduce){.token{animation:none}.btn,.ic img{transition:none}}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cap{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--card)}
+.cap svg{width:34px;height:34px;color:var(--co);margin-bottom:14px}
+.cap p{color:var(--soft);font-size:16px;margin-top:8px}
+.ai{background:var(--ink);color:var(--bg)}
+.aigrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ai .lead{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.cmp{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;align-items:center;font-size:15px}
+.bar{height:38px;border-radius:10px;display:flex;align-items:center;padding-inline:14px;font-weight:700;white-space:nowrap;color:#fff}
+.bar.old{background:color-mix(in srgb,var(--bg) 30%,var(--ink));width:100%}
+.bar.new{background:var(--coral)}
+.cmp small{font-size:13px;opacity:.75}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.pts div{border-top:2px solid var(--coral);padding-top:12px}
+.pts b{font:700 18px Rubik,sans-serif;display:block;margin-bottom:4px}
+.pts span{font-size:15px;opacity:.85}
+.contact{background:var(--co);color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.contact .lead{color:#dfe4ff}
+.cards{display:grid;gap:14px}
+.cc{background:#fff;color:#0d1020;border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.cc .dot{width:46px;height:46px;border-radius:14px;background:var(--tint);display:grid;place-items:center}
+.cc .dot svg{width:22px;height:22px;color:var(--co)}
+.cc small{display:block;color:#4a4f66;font-size:14px}
+.cc a{font:700 19px Rubik,sans-serif;text-decoration:none;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.copy{min-height:44px;min-width:76px;padding:0 14px;border-radius:12px;border:1px solid #cfd4ea;background:#fff;color:#0d1020;font:600 14px Heebo,sans-serif;cursor:pointer}
+.copy:hover{background:#eef1ff}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--line)}
+@media (max-width:980px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}.route::before,.token{display:none}.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.port{display:none}.hero .who .me{display:block}.hgrid,.feat,.aigrid,.cgrid{grid-template-columns:minmax(0,1fr)}.htext{padding-bottom:0}.phone{margin-top:8px}.sec-head{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){nav .links{display:none}.hero .who{flex-direction:column;align-items:flex-start;gap:18px}.hero .me{width:132px;height:132px}.me.sm{width:72px;height:72px}.stat{flex-basis:40%}.route{grid-template-columns:minmax(0,1fr)}.stop{display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 16px;align-items:start}.stop .n{grid-row:1/3;grid-column:1}.stop h3{grid-column:2;margin-top:14px}.stop p{grid-column:2}.cap{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 14px;padding:18px}.cap svg{grid-row:1/3;margin:0}.cap p{margin:0}.caps,.pts,.ticks{grid-template-columns:minmax(0,1fr)}.screen{min-height:0}.cc{grid-template-columns:auto minmax(0,1fr)}.cc .copy{grid-column:1/-1}.row{grid-template-columns:6em minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.8zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M4 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4L4 2.6zm10.4 10.6 2.6 2.7-11 6.3 8.4-9zm3.9-3.9 2.8 1.6c.8.5.8 1.7 0 2.2l-2.8 1.6-2.9-2.7 2.9-2.7zM6 2.1l11 6.3-2.6 2.6L6 2.1z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.3.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-idea" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 7l3 3"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></g></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></symbol>
+<symbol id="i-grow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="i-ai" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3zM3 10h18M7 15h4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+<symbol id="i-web" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h16v12H9l-5 4z"/></symbol>
+</svg>
+
+<nav aria-label="ניווט ראשי"><div class="wrap">
+  <a class="logo" href="#top">אביעד קליין<span>.</span></a>
+  <div class="links"><a href="#work">עבודות</a><a href="#process">תהליך</a><a href="#skills">יכולות</a><a href="#ai">פיתוח עם AI</a><a href="#contact">צור קשר</a></div>
+  <a class="btn pri" href="https://wa.me/972525707671" style="min-height:40px;padding:0 16px">דברו איתי</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap hgrid">
+  <div class="htext">
+    <div class="who"><img class="me" src="img/me.jpg" alt="אביעד קליין"><h1>אביעד קליין,<br>מפתח אפליקציות</h1></div>
+    <p class="sub">מרעיון ועד אפליקציה חיה בחנויות</p>
+    <p class="lead">12 שנות ניסיון בפיתוח אפליקציות לאייפון ולאנדרואיד. אני בונה מוצר שלם: אפיון, עיצוב, פיתוח, שרת, תשלומים והעלאה לחנויות, עם מודל עסקי שמתאים לכם. הפיתוח נעשה בעזרת כלי AI, ולכן הוא מהיר יותר והעלות שלכם נמוכה.</p>
+    <div class="acts">
+      <a class="btn pri" href="https://wa.me/972525707671"><svg><use href="#i-wa"/></svg>שלחו הודעה בוואטסאפ</a>
+      <a class="btn ghost" href="#work">לראות את העבודות</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>12</b><span>שנות ניסיון בפיתוח</span></div>
+      <div class="stat"><b>6</b><span>אפליקציות שפרסמתי</span></div>
+      <div class="stat"><b class="os" role="img" aria-label="iOS ו-Android"><svg><use href="#i-apple"/></svg><svg><use href="#i-play"/></svg></b><span>אייפון ואנדרואיד</span></div>
+      <div class="stat"><b>2,000 ₪</b><span>מחיר התחלתי</span></div>
+    </div>
+  </div>
+  <div class="pcol">
+    <figure class="port"><img src="img/me.jpg" alt="אביעד קליין"><figcaption><b>אביעד קליין</b><span><i class="live"></i>זמין לפרויקטים חדשים</span></figcaption></figure>
+  <div class="phone" aria-label="מסך בית עם שש האפליקציות">
+    <div class="screen">
+      <div class="sbar"><span>9:41</span><span>5G</span></div>
+      <div class="grid6" id="home"></div>
+      <div class="widget"><div class="dot"><svg style="color:#fff"><use href="#i-store"/></svg></div><div><b>6 אפליקציות באוויר</b><small>זמינות להורדה ב-App Store וב-Google Play</small></div></div>
+    </div>
+  </div>
+  </div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>אפליקציות שבניתי ופרסמתי</h2><p class="lead">כל אחת מהן עברה את כל הדרך: רעיון, עיצוב, פיתוח, בדיקות, אישור החנויות ומשתמשים אמיתיים. לחצו על החנות כדי להוריד ולנסות.</p></div>
+  </div>
+
+  <article class="feat">
+    <div>
+      <div class="apphead"><img src="img/mm.jpg" alt=""><div><h3>ManageMate</h3><small>ניהול בניינים משותפים · עסקי</small></div></div>
+      <p>מערכת שלמה לבניינים משותפים: דיירים, ועד הבית, עובדי התחזוקה וחברת הניהול עובדים באפליקציה אחת, וכל אחד מקבל מסך שמותאם לתפקיד שלו. זה הפרויקט הגדול שלי כרגע, עם שרת, תשלומים, בינה מלאכותית ואתרי ניהול.</p>
+      <ul class="ticks">
+        <li>סריקת קבלות ודפי בנק עם AI</li>
+        <li>דיווח תקלות ומעקב עד הסגירה</li>
+        <li>עבודה גם בלי חיבור לאינטרנט</li>
+        <li>התראות פוש והודעות לדיירים</li>
+        <li>גבייה, חובות ותשלום באשראי ובביט</li>
+        <li>אתר ניהול לחברה בנוסף לאפליקציה</li>
+      </ul>
+      <div class="chips"><span class="chip">Flutter</span><span class="chip">Supabase</span><span class="chip">Firebase</span><span class="chip">Gemini AI</span><span class="chip">Cardcom</span></div>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/il/app/managemate/id6829528578?l=he"><svg><use href="#i-apple"/></svg>App Store</a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.raz.managemate"><svg><use href="#i-play"/></svg>Google Play</a>
+      </div>
+    </div>
+    <div class="shots"><img src="img/mm1.jpg" alt="מסך מתוך ManageMate"><img src="img/mm2.jpg" alt="מסך מתוך ManageMate"><img src="img/mm3.jpg" alt="מסך מתוך ManageMate"></div>
+  </article>
+
+  <div class="apps" id="apps"></div>
+</div></section>
+
+<section class="band" id="process" style="background:var(--tint)"><div class="wrap">
+  <div class="sec-head"><div><h2>תהליך אחד, מסודר וברור, עד שהאפליקציה באוויר</h2><p class="lead">אתם מביאים רעיון. אני דואג לכל השאר ומעדכן אתכם בכל שלב, כך שתמיד תדעו איפה הפרויקט עומד.</p></div></div>
+  <div class="route" id="route"><span class="token" aria-hidden="true"></span></div>
+</section>
+
+<section class="band" id="skills"><div class="wrap">
+  <div class="sec-head"><div><h2>כל מה שאפליקציה צריכה, במקום אחד</h2><p class="lead">לא צריך לחבר בין מעצב, מפתח צד שרת ומומחה חנויות. הכול אצלי.</p></div></div>
+  <div class="caps" id="caps"></div>
+</div></section>
+
+<section class="band ai" id="ai"><div class="wrap aigrid">
+  <div>
+    <h2>פיתוח עם AI<span style="display:block">מהר יותר, זול יותר</span></h2>
+    <p class="lead">אני עובד עם כלי הבינה המלאכותית המתקדמים ביותר בכל שלב: כתיבת קוד, בדיקות, עיצוב ותוכן לחנויות. הניסיון שלי הוא מה שמכוון אותם ובודק כל שורה, כך שאתם מקבלים מוצר איכותי בעלות נמוכה ובזמן קצר.</p>
+    <div class="pts">
+      <div><b>עלות נמוכה</b><span>פחות שעות עבודה ידנית, ולכן מחיר נמוך משמעותית מבית תוכנה.</span></div>
+      <div><b>מהירות</b><span>גרסה ראשונה שאפשר לנסות בטלפון מגיעה מהר, ומשם ממשיכים לשפר.</span></div>
+      <div><b>איכות</b><span>12 שנות ניסיון בודקות כל שינוי לפני שהוא מגיע אליכם.</span></div>
+      <div><b>גמישות</b><span>שינוי בדרישות לא הופך לפרויקט חדש. מתאימים ומתקדמים.</span></div>
+    </div>
+  </div>
+  <div class="cmp" aria-label="השוואה בין פיתוח רגיל לפיתוח עם AI">
+    <div class="price"><small>אפליקציה בסיסית החל מ</small><b>2,000 ₪</b><small>הצעת מחיר ברורה מראש, לפי היקף הפרויקט.</small></div>
+    <h3 style="margin-bottom:6px">אותו מוצר, פחות זמן ופחות כסף</h3>
+    <div class="row"><span>פיתוח רגיל</span><div class="bar old">זמן ועלות מלאים</div></div>
+    <div class="row"><span>פיתוח איתי</span><div class="bar new" style="width:42%">חלק מהזמן והעלות</div></div>
+    <small>המחשה כללית. הזמן והמחיר המדויקים נקבעים לפי היקף הפרויקט, ואני נותן הצעת מחיר ברורה מראש.</small>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap cgrid">
+  <div>
+    <div class="who"><img class="me sm" src="img/me.jpg" alt=""><h2>יש לכם רעיון לאפליקציה? בואו נדבר</h2></div>
+    <p class="lead">שיחה ראשונה בלי התחייבות. תספרו לי מה אתם רוצים לבנות, ואחזור אליכם עם הצעה, לוח זמנים והמלצה למודל עסקי.</p>
+    <div class="acts"><a class="btn pri" href="https://wa.me/972525707671"><svg><use href="#i-wa"/></svg>וואטסאפ</a></div>
+  </div>
+  <div class="cards">
+    <div class="cc"><div class="dot"><svg><use href="#i-phone"/></svg></div><div><small>טלפון</small><a href="tel:+972525707671">052-570-7671</a></div><button class="copy" type="button" data-copy="0525707671" id="copy-phone">העתקה</button></div>
+    <div class="cc"><div class="dot"><svg><use href="#i-mail"/></svg></div><div><small>אימייל</small><a href="mailto:aviadklein10@gmail.com">aviadklein10@gmail.com</a></div><button class="copy" type="button" data-copy="aviadklein10@gmail.com" id="copy-mail">העתקה</button></div>
+  </div>
+</div></section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="lb-top"><b id="lb-title"></b><button class="lb-btn" type="button" id="lb-close" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div>
+  <div class="lb-track" id="lb-track"></div>
+  <div class="lb-bar">
+    <button class="lb-btn" type="button" id="lb-prev" aria-label="הקודם"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="lb-count" id="lb-count"></span>
+    <button class="lb-btn" type="button" id="lb-next" aria-label="הבא"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+<footer><span>אביעד קליין · פיתוח אפליקציות לאייפון ולאנדרואיד</span><span>052-570-7671 · aviadklein10@gmail.com</span></footer>
+
+<script>
+{
+const AS = 'https://apps.apple.com/il/app/', GP = 'https://play.google.com/store/apps/details?id=';
+const apps = [
+  {k:'mm', n:'ManageMate', short:'ManageMate', home:true},
+  {k:'cw', n:'תשבץ פסיכומטרי', short:'תשבץ', cat:'חינוך · לימוד לפסיכומטרי', shots:['cw_2','cw_3','cw_1'],
+   d:'משחק תשבצים שהופך את שינון אוצר המילים לפסיכומטרי ולמימ"ד לחוויה. מאות מילים מהמילון הפסיכומטרי, פתרון לפי רמזים ותרגול שנשאר בזיכרון.',
+   tags:['רכישות בתוך האפליקציה','תוכן בעברית'], rate:'<b>4.4</b> באפסטור', ios:AS+'id6761125669', and:GP+'com.danachasdai.crossword'},
+  {k:'pn', n:'Poker Ninja', short:'Poker Ninja', cat:'משחק · מולטיפלייר אונליין', shots:['pn_2','pn_1','pn_3','pn_4'], land:true,
+   d:'טקסס הולדם אונליין מול שחקנים אמיתיים, עם קלפי כוח של אש, קרח ורוח שמשנים את המשחק. כולל אתגרים יומיים ומתאים גם למי שלא מכיר פוקר.',
+   tags:['מולטיפלייר בזמן אמת','פרסומות ורכישות'], rate:'<b>5.0</b> בגוגל פליי · <b>500+</b> הורדות', ios:AS+'ninja-holdem-elemental-dual/id6452047404', and:GP+'poker.ninja.oabk'},
+  {k:'pp', n:'PeekPoll', short:'PeekPoll', cat:'בידור · סקרים אנונימיים', shots:['pp_1','pp_2','pp_3'],
+   d:'פיד של סקרים קצרים ואנונימיים. התוצאות נפתחות רק אחרי שהצבעתם, ואז מגלים אם אתם עם הרוב או מהמעטים. כולל אתגר ניחוש יומי עם ניקוד.',
+   tags:['עברית ואנגלית','אתגר יומי'], ios:AS+'peekpoll/id6833207196', and:GP+'com.peekpoll.peekpoll'},
+  {k:'tp', n:'Triple Paws: Find the Cat', short:'Triple Paws', cat:'משחק · פאזל', shots:['tp_1','tp_2','tp_3'],
+   d:'משחק פאזל מהיר: מוצאים את שלושת החתולים הזהים לפני שהזמן נגמר. לוחות שגדלים מ-3 על 3 עד 6 על 6, מצב הרפתקה, אלבום אספנות ואתגר יומי.',
+   tags:['רכישה להסרת פרסומות','אנימציות וסאונד'], ios:AS+'triple-paws-find-the-cat/id6833104579', and:GP+'com.antelopapp.triplepaws'},
+  {k:'ah', n:'Ace of Hearts: Poker Trainer', short:'Ace of Hearts', cat:'אימון · פוקר', ext:'png', shots:['ah_3','ah_1','ah_2'],
+   d:'מיני משחקים קצרים לשיפור האינסטינקטים בפוקר: זיהוי היד המנצחת, חישוב אאוטים וסיכויים, אתגר יומי ורצף ימים. זמינה בגוגל פליי, וגרסת האייפון ממתינה לאישור של אפל.',
+   tags:['אתגר יומי','מעקב התקדמות','מנוי פרו'], ios:null, and:GP+'com.aceofhearts.aces'}
+];
+const img = a => 'img/' + a.k + '.' + (a.ext || 'jpg');
+document.getElementById('home').innerHTML = apps.map(a =>
+  `<a class="ic" href="#${a.k === 'mm' ? 'work' : 'app-' + a.k}"><img src="${img(a)}" alt="">${a.short}</a>`).join('');
+const store = (url, os) => url
+  ? `<a class="store" href="${url}"><svg><use href="#i-${os === 'ios' ? 'apple' : 'play'}"/></svg>${os === 'ios' ? 'App Store' : 'Google Play'}</a>`
+  : `<span class="store wait"><svg><use href="#i-apple"/></svg>ממתינה לאישור אפל</span>`;
+document.getElementById('apps').innerHTML = apps.filter(a => !a.home).map(a => `
+  <article class="app" id="app-${a.k}">
+    ${a.shots
+      ? `<div class="pic multi${a.land ? ' land' : ''}">${a.shots.map(f => `<img src="img/${f}.jpg" alt="מסך מתוך ${a.n}" loading="lazy">`).join('')}</div>`
+      : `<div class="pic wide"><img src="img/${a.pic}" alt="מסך מתוך ${a.n}"></div>`}
+    <div class="body">
+      <div class="apphead"><img src="${img(a)}" alt=""><div><h3>${a.n}</h3><small>${a.cat}</small></div></div>
+      <p>${a.d}</p>
+      ${a.rate ? `<div class="rate">${a.rate}</div>` : ''}
+      <div class="chips">${a.tags.map(t => `<span class="chip">${t}</span>`).join('')}</div>
+      <div class="stores">${store(a.ios, 'ios')}${store(a.and, 'and')}</div>
+    </div>
+  </article>`).join('');
+
+const steps = [
+  ['idea','אפיון ומודל עסקי','מגדירים יחד מה האפליקציה עושה, למי היא מיועדת ואיך היא מרוויחה: מנוי, רכישות, פרסומות או מכירה לעסקים.'],
+  ['pen','עיצוב חוויית משתמש','מסכים ברורים ונוחים, בעברית ובאנגלית, שנראים טוב באייפון ובאנדרואיד.'],
+  ['code','פיתוח מהיר עם AI','קוד אחד לשתי הפלטפורמות. גרסת בדיקה מגיעה לטלפון שלכם מוקדם, כדי שתראו התקדמות אמיתית.'],
+  ['db','שרת, תשלומים ו-AI','מסד נתונים, התחברות, תשלומים, התראות ובינה מלאכותית, כל מה שהמוצר צריך כדי לעבוד באמת.'],
+  ['store','העלאה לחנויות','חשבונות מפתח, דף בחנות, צילומי מסך, מדיניות פרטיות ומעבר אישור של אפל וגוגל.'],
+  ['grow','תמיכה ושיפורים','מעקב אחרי תקלות, עדכוני גרסה ופיצ\'רים חדשים לפי מה שהמשתמשים מבקשים.']
+];
+document.getElementById('route').insertAdjacentHTML('beforeend', steps.map(s =>
+  `<div class="stop"><div class="n"><svg><use href="#i-${s[0]}"/></svg></div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join(''));
+
+const caps = [
+  ['phone','אייפון ואנדרואיד','אפליקציה אחת שעובדת בשתי הפלטפורמות, עם ממשק מלא בעברית ומימין לשמאל.'],
+  ['db','צד שרת ומסדי נתונים','התחברות עם טלפון, נתונים בענן, הרשאות מאובטחות ועבודה גם בלי אינטרנט.'],
+  ['card','תשלומים ומודל הכנסות','סליקת אשראי וביט, רכישות בתוך האפליקציה, מנויים ופרסומות.'],
+  ['ai','בינה מלאכותית בתוך המוצר','סריקת קבלות ומסמכים, קריאת קבצי אקסל, צ\'אט חכם, המלצות אישיות ועוד. כל שימוש בבינה מלאכותית שהמוצר שלכם צריך.'],
+  ['bell','התראות ותקשורת','התראות פוש, הודעות לפי משתמש ותזכורות אוטומטיות.'],
+  ['web','אתרי ניהול','מערכת ניהול באתר שמתחברת לאותם נתונים של האפליקציה.'],
+  ['code','משחקים ומולטיפלייר','משחקים מהירים עם אנימציות, אתגרים יומיים ומשחק בזמן אמת מול שחקנים אחרים.'],
+  ['store','פרסום בחנויות','כל התהליך מול אפל וגוגל, כולל עמידה בדרישות ונגישות.'],
+  ['chat','תקשורת נעימה ושקופה','עדכונים שוטפים בעברית, גרסאות לבדיקה בטלפון ותשובות מהירות.']
+];
+document.getElementById('caps').innerHTML = caps.map(c =>
+  `<div class="cap"><svg><use href="#i-${c[0]}"/></svg><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
+
+const lb = document.getElementById('lb'), track = document.getElementById('lb-track');
+const lbCount = document.getElementById('lb-count'), lbPrev = document.getElementById('lb-prev'), lbNext = document.getElementById('lb-next');
+let lbIdx = 0, lbLen = 0, lbReturn = null;
+const SHOT = '.shots img, .pic.multi img';
+for (const im of document.querySelectorAll(SHOT)) { im.tabIndex = 0; im.setAttribute('role', 'button'); }
+const lbUpdate = () => {
+  lbCount.textContent = (lbIdx + 1) + ' / ' + lbLen;
+  lbPrev.disabled = lbIdx === 0; lbNext.disabled = lbIdx === lbLen - 1;
+};
+const lbGo = (i, smooth) => {
+  lbIdx = Math.max(0, Math.min(lbLen - 1, i));
+  const f = track.children[lbIdx];
+  if (f) f.scrollIntoView({behavior: smooth ? 'smooth' : 'instant', inline: 'center', block: 'nearest'});
+  lbUpdate();
+};
+const lbOpen = im => {
+  const box = im.parentElement, imgs = [...box.querySelectorAll('img')];
+  const card = im.closest('.app, .feat');
+  document.getElementById('lb-title').textContent = card?.querySelector('h3')?.textContent || '';
+  track.innerHTML = '';
+  for (const x of imgs) {
+    const f = document.createElement('figure'), c = document.createElement('img');
+    c.src = x.src; c.alt = x.alt; f.appendChild(c); track.appendChild(f);
+  }
+  lbLen = imgs.length; lbReturn = im;
+  lb.hidden = false; document.body.style.overflow = 'hidden';
+  lbGo(imgs.indexOf(im), false);
+  document.getElementById('lb-close').focus();
+};
+const lbClose = () => {
+  lb.hidden = true; document.body.style.overflow = ''; track.innerHTML = '';
+  if (lbReturn) lbReturn.focus();
+};
+document.addEventListener('click', e => {
+  const im = e.target.closest(SHOT);
+  if (im) lbOpen(im);
+});
+document.addEventListener('keydown', e => {
+  const im = e.target.closest?.(SHOT);
+  if (lb.hidden) { if (im && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lbOpen(im); } return; }
+  if (e.key === 'Escape') lbClose();
+  else if (e.key === 'ArrowLeft') lbGo(lbIdx + 1, true);
+  else if (e.key === 'ArrowRight') lbGo(lbIdx - 1, true);
+});
+document.getElementById('lb-close').addEventListener('click', lbClose);
+lbPrev.addEventListener('click', () => lbGo(lbIdx - 1, true));
+lbNext.addEventListener('click', () => lbGo(lbIdx + 1, true));
+track.addEventListener('click', e => { if (e.target.tagName !== 'IMG') lbClose(); });
+let lbT = 0;
+track.addEventListener('scroll', () => {
+  clearTimeout(lbT);
+  lbT = setTimeout(() => { lbIdx = Math.round(Math.abs(track.scrollLeft) / track.clientWidth); lbUpdate(); }, 80);
+});
+
+for (const b of document.querySelectorAll('.copy')) {
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'הועתק'; }
+    catch (e) { b.textContent = 'לא הועתק'; }
+    setTimeout(() => { b.textContent = 'העתקה'; }, 1800);
+  });
+}
+}
+</script>
+</body>
+</html>
